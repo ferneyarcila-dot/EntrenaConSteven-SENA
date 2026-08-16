@@ -9,6 +9,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/videos")
+@CrossOrigin(origins = "http://localhost:3000")
 public class VideoController {
 
     @Autowired
