@@ -1,74 +1,240 @@
-<!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head>
 
-    <title>Entrena Con Steven</title>
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EntrenaConSteven | Entrenamiento</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
           rel="stylesheet">
 
+    <style>
+        :root {
+            --rojo: #e50924;
+            --negro: #0b0b0d;
+            --tarjeta: #1a1a1e;
+            --borde: #35353b;
+        }
+
+        body {
+            background: var(--negro);
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+        }
+
+        .navbar-custom {
+            background: #111114;
+            border-bottom: 1px solid #333;
+            padding: 20px 0;
+        }
+
+        .marca {
+            color: white;
+            font-size: 1.6rem;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .marca span {
+            color: var(--rojo);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 65px 15px 45px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            font-weight: 800;
+        }
+
+        .hero h1 span {
+            color: var(--rojo);
+        }
+
+        .linea-roja {
+            width: 75px;
+            height: 4px;
+            background: var(--rojo);
+            margin: 20px auto;
+            border-radius: 10px;
+        }
+
+        .hero p {
+            color: #b8b8bf;
+            font-size: 1.1rem;
+        }
+
+        .video-card {
+            background: var(--tarjeta);
+            color: white;
+            border: 1px solid var(--borde);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--rojo);
+        }
+
+        .card-accent {
+            height: 7px;
+            background: linear-gradient(90deg, #9c0017, var(--rojo));
+        }
+
+        .video-card .card-body {
+            padding: 28px 24px;
+        }
+
+        .video-card .card-title {
+            font-weight: 800;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .video-card .card-text {
+            color: #b8b8bf;
+            min-height: 48px;
+        }
+
+        .video-info {
+            background: #242429;
+            border-radius: 10px;
+            padding: 12px;
+            margin-top: 20px;
+        }
+
+        .info-label {
+            color: #a5a5ad;
+            font-size: 0.85rem;
+        }
+
+        .info-value {
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        .video-card .card-footer {
+            background: transparent;
+            border: none;
+            padding: 0 24px 24px;
+        }
+
+        .btn-rojo {
+            background: var(--rojo);
+            color: white;
+            font-weight: 700;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .btn-rojo:hover {
+            background: #b9001b;
+            color: white;
+        }
+
+        footer {
+            color: #85858c;
+            text-align: center;
+            padding: 45px 15px 25px;
+            font-size: 0.9rem;
+        }
+    </style>
 </head>
 
-<body class="bg-light">
+<body>
 
-<div class="container mt-5">
+    <!-- Encabezado -->
+    <nav class="navbar-custom">
+        <div class="container">
+            <a class="marca" href="/">
+                🏋️ EntrenaCon<span>Steven</span>
+            </a>
+        </div>
+    </nav>
 
-    <div class="text-center mb-5">
-        <h1>🏋️ Entrena Con Steven</h1>
-        <p class="lead">
-            Bienvenido a la plataforma de entrenamiento.
-        </p>
-    </div>
+    <!-- Presentación -->
+    <section class="hero">
+        <div class="container">
+            <h1>Entrena Con <span>Steven</span></h1>
+            <div class="linea-roja"></div>
+            <p>Tu plataforma de entrenamiento, salud y bienestar.</p>
+        </div>
+    </section>
 
-    <div class="row">
+    <!-- Tarjetas de entrenamiento -->
+    <main class="container pb-5">
+        <div class="row g-4 justify-content-center">
 
-        <div class="col-md-4 mb-4"
-             th:each="video : ${videos}">
+            <div class="col-12 col-md-6 col-lg-4"
+                 th:each="video : ${videos}">
 
-            <div class="card shadow h-100">
+                <div class="card video-card h-100">
 
-                <div class="card-body">
+                    <div class="card-accent"></div>
 
-                    <h5 class="card-title"
-                        th:text="${video.titulo}">
-                    </h5>
+                    <div class="card-body">
 
-                    <p class="card-text"
-                       th:text="${video.descripcion}">
-                    </p>
+                        <h5 class="card-title"
+                            th:text="${video.titulo}">
+                            Título del entrenamiento
+                        </h5>
 
-                    <p>
-                        <strong>Nivel:</strong>
-                        <span th:text="${video.nivel}"></span>
-                    </p>
+                        <p class="card-text"
+                           th:text="${video.descripcion}">
+                            Descripción del entrenamiento
+                        </p>
 
-                    <p>
-                        <strong>Duración:</strong>
-                        <span th:text="${video.duracion}"></span>
-                        min
-                    </p>
+                        <div class="video-info">
+                            <div class="row g-3">
 
-                </div>
+                                <div class="col-6">
+                                    <div class="info-label">Nivel</div>
+                                    <div class="info-value"
+                                         th:text="${video.nivel}">
+                                        Principiante
+                                    </div>
+                                </div>
 
-                <div class="card-footer">
+                                <div class="col-6">
+                                    <div class="info-label">Duración</div>
+                                    <div class="info-value">
+                                        <span th:text="${video.duracion}">10</span>
+                                        min
+                                    </div>
+                                </div>
 
-                    <a class="btn btn-primary w-100"
-                       th:href="${video.url}"
-                       target="_blank">
+                            </div>
+                        </div>
 
-                        ▶ Ver Video
+                    </div>
 
-                    </a>
+                    <div class="card-footer">
+                        <a class="btn btn-rojo w-100"
+                           th:href="${video.url}"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            ▶ Ver Video
+                        </a>
+                    </div>
 
                 </div>
 
             </div>
 
         </div>
+    </main>
 
-    </div>
-
-</div>
+    <footer>
+        © 2026 EntrenaConSteven · Proyecto de formación SENA
+    </footer>
 
 </body>
 </html>
